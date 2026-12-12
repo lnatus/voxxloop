@@ -11,7 +11,7 @@ struct SettingsSnapshotTests {
     private nonisolated static let directory = ProcessInfo.processInfo.environment["SNAPSHOT_DIR"]
 
     private enum Tab: String, CaseIterable {
-        case general, modes, emailMode, agentMode, vocabulary, claude, speechModel, privacy
+        case general, modes, emailMode, agentMode, vocabulary, claude, speechModel, history
     }
 
     @Test(.enabled(if: directory != nil), arguments: [NSAppearance.Name.aqua, .darkAqua])
@@ -56,8 +56,12 @@ struct SettingsSnapshotTests {
             case .speechModel:
                 let models = SpeechModelSettings(defaults: defaults, storageDirectory: URL.temporaryDirectory)
                 view = AnyView(SpeechModelSettingsTab(models: models, controller: controller))
-            case .privacy:
-                view = AnyView(PrivacySettingsTab(history: DictationHistory(defaults: defaults, file: nil)))
+            case .history:
+                let history = DictationHistory(defaults: defaults, file: nil)
+                history.isEnabled = true
+                history.record("Bitte schick mir die Unterlagen bis Freitag, dann schaue ich sie mir am Wochenende an.")
+                history.record("The build fails because the signing identity is missing on the CI runner.")
+                view = AnyView(HistorySettingsTab(history: history))
             }
             try await render(view, appearance: appearance, to: directory, name: "settings-\(tab.rawValue)")
         }

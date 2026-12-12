@@ -33,11 +33,23 @@ struct DictationHistoryTests {
         #expect(DictationHistory(defaults: defaults, file: JSONFile(url: url)).entries == history.entries)
     }
 
-    @Test func switchingOffDeletesWhatWasKept() {
-        let (history, _, url) = makeHistory()
+    @Test func switchingOffStopsRecordingAndKeepsWhatWasKept() {
+        let (history, defaults, url) = makeHistory()
+        defer { try? FileManager.default.removeItem(at: url) }
         history.isEnabled = true
         history.record("Hello")
         history.isEnabled = false
+        history.record("Not kept")
+
+        #expect(history.entries.map(\.text) == ["Hello"])
+        #expect(DictationHistory(defaults: defaults, file: JSONFile(url: url)).entries == history.entries)
+    }
+
+    @Test func clearDeletesWhatWasKept() {
+        let (history, _, url) = makeHistory()
+        history.isEnabled = true
+        history.record("Hello")
+        history.clear()
 
         #expect(history.entries.isEmpty)
         #expect(!FileManager.default.fileExists(atPath: url.path))

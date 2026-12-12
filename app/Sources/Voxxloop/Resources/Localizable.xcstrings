@@ -61,6 +61,16 @@
         }
       }
     },
+    "Copy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieren"
+          }
+        }
+      }
+    },
     "Default": {
       "localizations": {
         "de": {
@@ -121,6 +131,16 @@
         }
       }
     },
+    "Kept on this Mac only, the last %lld. Turning this off stops keeping new ones; the kept ones stay until you clear them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur auf diesem Mac gespeichert, die letzten %lld. Ausschalten behält keine neuen mehr; die behaltenen bleiben, bis du sie löschst."
+          }
+        }
+      }
+    },
     "Keyboard Settings…": {
       "localizations": {
         "de": {
@@ -157,6 +177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Es ist kein Kurzbefehl zum Diktieren festgelegt. Wähle einen in den Einstellungen."
+          }
+        }
+      }
+    },
+    "No dictations kept.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Diktate behalten."
           }
         }
       }
@@ -227,6 +257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bereit · Zum Diktieren %@ drücken"
+          }
+        }
+      }
+    },
+    "Recent Dictations": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Diktate"
           }
         }
       }
@@ -724,16 +764,6 @@
         }
       }
     },
-    "Privacy": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Datenschutz"
-          }
-        }
-      }
-    },
     "Language": {
       "localizations": {
         "de": {
@@ -804,16 +834,6 @@
         }
       }
     },
-    "Kept": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Behalten"
-          }
-        }
-      }
-    },
     "Clear History…": {
       "localizations": {
         "de": {
@@ -830,16 +850,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verlauf"
-          }
-        }
-      }
-    },
-    "Kept on this Mac only, for the Recent menu. Turning this off deletes them.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nur auf diesem Mac gespeichert, für das Menü „Zuletzt“. Beim Ausschalten werden sie gelöscht."
           }
         }
       }

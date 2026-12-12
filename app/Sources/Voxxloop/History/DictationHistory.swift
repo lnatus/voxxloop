@@ -1,8 +1,9 @@
 import Foundation
 import Observation
 
-/// The last dictations, for the Recent menu. Off by default; when on, kept as a JSON
-/// file on this Mac only. Switching it off deletes what was kept.
+/// The last dictations, for the History settings tab and the Recent menu. Recording is
+/// off by default; when on, entries are kept as a JSON file on this Mac only. Switching
+/// it off stops recording and keeps what is there; only `clear()` deletes it.
 @MainActor
 @Observable
 final class DictationHistory {
@@ -10,10 +11,7 @@ final class DictationHistory {
     private static let enabledKey = "historyEnabled"
 
     var isEnabled: Bool {
-        didSet {
-            defaults.set(isEnabled, forKey: Self.enabledKey)
-            if !isEnabled { clear() }
-        }
+        didSet { defaults.set(isEnabled, forKey: Self.enabledKey) }
     }
 
     /// Newest first.
@@ -25,9 +23,8 @@ final class DictationHistory {
     init(defaults: UserDefaults = .standard, file: JSONFile<[HistoryEntry]>? = .named("history.json")) {
         self.defaults = defaults
         self.file = file
-        let enabled = defaults.bool(forKey: Self.enabledKey)
-        self.isEnabled = enabled
-        self.entries = enabled ? (file?.read() ?? []) : []
+        self.isEnabled = defaults.bool(forKey: Self.enabledKey)
+        self.entries = file?.read() ?? []
     }
 
     func record(_ text: String, at date: Date = .now) {

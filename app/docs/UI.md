@@ -28,7 +28,7 @@ Mode                                     ▸   Automatic (Email) ✓       M4
                                              Message, Email
 ────────────────────────────────────────
 Recent                                   ▸   last 5 dictations,       M4, only if
-                                             click copies              history is on
+                                             click copies              any are kept
 ────────────────────────────────────────
 ⚠ Accessibility access is needed …           only while missing       M1
 Allow Accessibility Access…                                           M1
@@ -55,7 +55,7 @@ change size when switching tabs; longer tabs scroll.
 | Vocabulary | `character.book.closed` | **Hints:** one term per line, with a note that short lists work best. **Replacements:** two-column table, spoken form → written form | M4 |
 | Claude | `text.badge.checkmark` | **Cleanup:** on/off with privacy note, API key (stored in the Keychain, shown masked, with a test button), model ID for cleanup and for writing (M7). **Context:** use selected text, always include the clipboard, each with its privacy note | M3, M5 |
 | Speech Model | `waveform` | Four Whisper models (large-v3 turbo, its compressed version, small, base) with download size and a one-line trade-off; Download / Use / Delete, which one is in use, storage location with Show in Finder | M6 |
-| Privacy | `hand.raised` | Dictation history on/off (off by default) and Clear History | M4 |
+| History | `clock.arrow.circlepath` | Keep recent dictations on/off (off by default; off stops recording and keeps what is there), the kept dictations with date and a copy button, Clear History | M4 |
 
 Updates (automatic checks on/off) is in General, shown only in builds that can update (M8).
 
@@ -65,5 +65,5 @@ Choosing a model in the Speech Model tab downloads it if needed and loads it in 
 the current one; only one model is kept in memory, and dictation waits while it loads.
 The chosen model cannot be deleted.
 
-The Privacy tab has no debug logging switch: the project rule is that transcript text
+There is no debug logging switch: the project rule is that transcript text
 is never logged (CLAUDE.md), so there is nothing such a switch could turn on.

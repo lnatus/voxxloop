@@ -44,7 +44,7 @@ struct MenuContent: View {
             modePicker
         }
 
-        if history.isEnabled, !history.entries.isEmpty {
+        if !history.entries.isEmpty {
             Divider()
             Menu("Recent") {
                 ForEach(history.entries.prefix(5)) { entry in

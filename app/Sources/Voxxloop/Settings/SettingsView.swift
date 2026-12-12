@@ -33,8 +33,8 @@ struct SettingsView: View {
                 .tabItem { Label("Claude", systemImage: "text.badge.checkmark") }
             SpeechModelSettingsTab(models: speechModels, controller: controller)
                 .tabItem { Label("Speech Model", systemImage: "waveform") }
-            PrivacySettingsTab(history: history)
-                .tabItem { Label("Privacy", systemImage: "hand.raised") }
+            HistorySettingsTab(history: history)
+                .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
         }
     }
 }
