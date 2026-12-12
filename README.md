@@ -59,6 +59,13 @@ Releases are built with `make release`, see [`app/docs/RELEASING.md`](app/docs/R
 Audio is processed in memory and never stored or uploaded. With cleanup enabled,
 the transcript text is sent to the Anthropic API. There is no telemetry.
 
+## Contributing
+
+Bug reports, app compatibility reports and small fixes are very welcome. Please open an
+issue before working on anything larger. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+Security problems: please report them privately, see [`SECURITY.md`](SECURITY.md).
+
 ## License
 
 MIT. See `LICENSE`.

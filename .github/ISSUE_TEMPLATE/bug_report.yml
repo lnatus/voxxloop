@@ -1,0 +1,75 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste dictated text, API keys or anything private. The steps and
+        what happened are enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: |
+        1. Clicked into the message field in Slack
+        2. Tapped Fn, spoke a sentence, tapped Fn
+        3. Expected the text in the field, got nothing / text in the wrong place / ...
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Target app
+      description: The app you dictated into, with its version if you know it.
+      placeholder: Slack 4.47, Ghostty 1.3, Safari on github.com, ...
+  - type: input
+    id: version
+    attributes:
+      label: voxxloop version
+      description: Menu bar icon > About voxxloop.
+      placeholder: 0.9.0 (54)
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac
+      placeholder: macOS 26.2, MacBook Pro M3
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Speech model
+      options:
+        - Whisper large-v3 turbo
+        - Whisper large-v3 turbo (compressed)
+        - Whisper small
+        - Whisper base
+        - Don't know
+  - type: dropdown
+    id: cleanup
+    attributes:
+      label: Cleanup by Claude
+      options:
+        - "Off"
+        - "On"
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often
+      options:
+        - Every time
+        - Sometimes
+        - Once
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log (optional)
+      description: |
+        voxxloop logs states and timings, never what you said. Run this in Terminal
+        right after the problem and paste the output:
+        `log show --last 10m --predicate 'subsystem == "de.baseloop.voxxloop"' --style compact`
+      render: text

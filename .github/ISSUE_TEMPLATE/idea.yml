@@ -1,0 +1,34 @@
+name: Idea or small improvement
+description: Suggest a change. Please read the scope note first.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        voxxloop stays deliberately small: dictate, optionally clean up, insert. Ideas
+        that make that work better in more apps and situations have the best chance.
+        Large new features (a transcript editor, cloud sync, meeting recording, other
+        AI providers, ...) are out of scope.
+
+        Please do not start coding a larger change before a maintainer has agreed here.
+        See [CONTRIBUTING.md](https://github.com/baseloop-gmbh/voxxloop/blob/main/CONTRIBUTING.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What gets in your way today? A concrete situation helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you suggest
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to implement it?
+      options:
+        - No, just suggesting
+        - Yes, once a maintainer agrees
