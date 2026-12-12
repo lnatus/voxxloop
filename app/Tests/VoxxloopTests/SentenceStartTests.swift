@@ -3,13 +3,15 @@ import Testing
 @testable import Voxxloop
 
 struct SentenceStartTests {
-    @Test(arguments: [
-        ("Wir sehen uns ", "Aber nur kurz.", "aber nur kurz."),
-        ("Hallo Anna, ", "Ich komme morgen.", "ich komme morgen."),
-        ("Ich komme ", "Morgen um zehn.", "morgen um zehn."),
-        ("we met at noon", "And then we left.", "and then we left."),
-        ("Liste; ", "Weil es regnet.", "weil es regnet."),
-    ])
+    @Test(
+        .enabled(if: GermanTagging.isAvailable),
+        arguments: [
+            ("Wir sehen uns ", "Aber nur kurz.", "aber nur kurz."),
+            ("Hallo Anna, ", "Ich komme morgen.", "ich komme morgen."),
+            ("Ich komme ", "Morgen um zehn.", "morgen um zehn."),
+            ("we met at noon", "And then we left.", "and then we left."),
+            ("Liste; ", "Weil es regnet.", "weil es regnet."),
+        ])
     func lowercasesAWordThatContinuesTheSentence(_ before: String, _ text: String, _ expected: String) {
         #expect(SentenceStart.adjust(text, after: .after(before)) == expected)
     }

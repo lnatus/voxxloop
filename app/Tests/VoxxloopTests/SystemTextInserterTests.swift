@@ -94,7 +94,8 @@ struct SystemTextInserterTests {
         }
     }
 
-    @Test func continuesASentenceInLowercase() async throws {
+    @Test(.enabled(if: GermanTagging.isAvailable))
+    func continuesASentenceInLowercase() async throws {
         try await withInserter(context: .after("Wir sehen uns")) { inserter, recorder, _ in
             try await inserter.insert("Aber nur kurz.", method: .paste)
             #expect(recorder.pasted == [" aber nur kurz."])
