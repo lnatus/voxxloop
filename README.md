@@ -9,8 +9,8 @@ message in Teams, a proper email in Outlook.
 
 Website: [voxxloop.com](https://voxxloop.com) · auf Deutsch: [voxxloop.de](https://voxxloop.de)
 
-> Status: beta. The first release, 0.9.0, is being signed and notarized. Until then,
-> build it from source as described below. See [`app/SPEC.md`](app/SPEC.md) for the plan.
+> Status: beta, version 0.9.0. Details may still change before 1.0. See
+> [`app/SPEC.md`](app/SPEC.md) for the plan.
 
 ## Why another dictation app
 
