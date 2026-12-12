@@ -61,14 +61,35 @@ install with `brew install baseloop-gmbh/tap/voxxloop`.
 
 1. Commit everything; the build number is the commit count, so it always grows.
 2. Optional: release notes for the update dialog as Markdown in
-   `app/build/release/updates/voxxloop-x.y.z.md`.
+   `app/build/release/updates/voxxloop-x.y.z.md`. They are embedded in the appcast.
 3. `make release VERSION=x.y.z` (takes a few minutes, mostly notarization).
 4. Install the DMG from `app/build/release/x.y.z/` on the Mac and run the key scenario.
-5. Run the printed commands: tag, GitHub release with the DMG and `appcast.xml`, cask into
-   the tap.
+5. Run the printed commands: tag, GitHub release with the three DMGs and `appcast.xml`,
+   cask into the tap.
 
 The appcast is read from `releases/latest/download/appcast.xml`. Every release must carry
 it and be the latest release on GitHub.
+
+## Download numbers
+
+Every release carries the same DMG under three names, one per way in, so that GitHub's
+download counts tell them apart without any tracking in the app or on the website:
+
+| File | Downloaded by | Counts |
+|---|---|---|
+| `voxxloop.dmg` | the website's download button (`releases/latest/download/voxxloop.dmg`) | new downloads from the website |
+| `voxxloop-x.y.z.dmg` | the Homebrew cask | installs and upgrades through Homebrew |
+| `voxxloop-x.y.z-update.dmg` | Sparkle, through the appcast | updates installed from the app |
+| `appcast.xml` | every running copy, about once a day | update checks: roughly how many copies are in use |
+
+The counts are totals per file and release, without dates:
+
+```
+gh api repos/baseloop-gmbh/voxxloop/releases --jq '.[] | {tag: .tag_name, assets: [.assets[] | {name, download_count}]}'
+```
+
+A count is of downloads, not people: one person can download twice, and a Mac that is off
+does not check for updates.
 
 Versions below 1.0 are betas, starting with 0.9.0. The release title says "(Beta)", but
 never tick "Set as a pre-release" on GitHub: `releases/latest` skips pre-releases, so the

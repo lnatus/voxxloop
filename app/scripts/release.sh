@@ -116,10 +116,20 @@ cp "$dmg" "$out/voxxloop.dmg"
 # --- Appcast and cask ----------------------------------------------------------------
 
 step "Updating the appcast"
-cp "$dmg" "$updates/"
+# Updates get a copy of their own, so that GitHub's download counts tell updates apart
+# from Homebrew installs (voxxloop-x.y.z.dmg) and website downloads (voxxloop.dmg).
+# A rerun for a version that was never published replaces its earlier files.
+update="$updates/voxxloop-$version-update.dmg"
+rm -f "$updates/voxxloop-$version.dmg" "$update"
+cp "$dmg" "$update"
+# generate_appcast takes the release notes from a file named like the archive.
+if [ -f "$updates/voxxloop-$version.md" ]; then
+    cp "$updates/voxxloop-$version.md" "$updates/voxxloop-$version-update.md"
+fi
 # Earlier versions stay in the feed; the first release has none yet.
 curl -fsL "$feed" -o "$updates/appcast.xml" 2>/dev/null || rm -f "$updates/appcast.xml"
-"$sparkle/generate_appcast" --download-url-prefix "https://github.com/$repo/releases/download/v$version/" "$updates"
+# Embedded: as a separate file the notes would have to be uploaded and linked per release.
+"$sparkle/generate_appcast" --embed-release-notes --download-url-prefix "https://github.com/$repo/releases/download/v$version/" "$updates"
 
 # Versions below 1.0 are betas: the title says so, but the release must not be marked
 # as a pre-release, or releases/latest skips it and the update feed and download break.
@@ -137,7 +147,7 @@ cat <<DONE
 Release $version is ready in $out. Check it, then publish:
 
   git tag -a v$version -m "voxxloop $version" && git push origin v$version
-  gh release create v$version "$dmg" "$out/voxxloop.dmg" "$updates/appcast.xml" --repo $repo --title "$title" --notes "..."
+  gh release create v$version "$dmg" "$out/voxxloop.dmg" "$update" "$updates/appcast.xml" --repo $repo --title "$title" --notes "..."
   cp "$out/voxxloop.rb" <homebrew-tap>/Casks/voxxloop.rb   # then commit and push the tap
 
 Release notes for the update dialog: put them in $updates/voxxloop-$version.md before running this.
