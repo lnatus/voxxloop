@@ -15,7 +15,8 @@ struct SystemTextInserterTests {
         context: CursorContext = .atStart,
         focus: FocusState = .textInput,
         secureInput: Bool = false,
-        frontmostApp: String? = nil,
+        focusedApp: String? = nil,
+        accessibility: Bool = true,
         _ body: @MainActor (SystemTextInserter, Recorder, NSPasteboard) async throws -> Void
     ) async rethrows {
         let pasteboard = NSPasteboard.withUniqueName()
@@ -47,7 +48,8 @@ struct SystemTextInserterTests {
             focusState: { focus },
             wakeTarget: {},
             isSecureInputEnabled: { secureInput },
-            frontmostBundleID: { frontmostApp }
+            isAccessibilityGranted: { accessibility },
+            focusedAppBundleID: { focusedApp }
         )
         try await body(inserter, recorder, pasteboard)
     }
@@ -175,7 +177,7 @@ struct SystemTextInserterTests {
 
     @Test(arguments: [FocusState.otherElement, .unknown])
     func finderOutsideATextFieldGetsNoPaste(_ focus: FocusState) async throws {
-        await withInserter(focus: focus, frontmostApp: "com.apple.finder") { inserter, recorder, pasteboard in
+        await withInserter(focus: focus, focusedApp: "com.apple.finder") { inserter, recorder, pasteboard in
             await #expect(throws: TextInserterError.noFocusedField) {
                 try await inserter.insert("Hello", method: .paste)
             }
@@ -185,8 +187,26 @@ struct SystemTextInserterTests {
         }
     }
 
+    @Test func finderWithoutAccessibilitySaysAccessibilityIsOff() async throws {
+        await withInserter(focus: .unknown, focusedApp: "com.apple.finder", accessibility: false) {
+            inserter, recorder, pasteboard in
+            await #expect(throws: TextInserterError.accessibilityNotGranted) {
+                try await inserter.insert("Hello", method: .paste)
+            }
+            #expect(recorder.pasted.isEmpty)
+            #expect(pasteboard.string(forType: .string) == "Hello")
+        }
+    }
+
     @Test func finderTextFieldsStillGetTheText() async throws {
-        try await withInserter(focus: .textInput, frontmostApp: "com.apple.finder") { inserter, recorder, _ in
+        try await withInserter(focus: .textInput, focusedApp: "com.apple.finder") { inserter, recorder, _ in
+            try await inserter.insert("Hello", method: .paste)
+            #expect(recorder.pasted == ["Hello"])
+        }
+    }
+
+    @Test func anotherAppsPanelInFrontOfFinderStillGetsTheText() async throws {
+        try await withInserter(focus: .otherElement, focusedApp: "com.mitchellh.ghostty") { inserter, recorder, _ in
             try await inserter.insert("Hello", method: .paste)
             #expect(recorder.pasted == ["Hello"])
         }

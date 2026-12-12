@@ -20,7 +20,8 @@ final class SystemTextInserter: TextInserter {
     private let focusState: @MainActor () -> FocusState
     private let wakeTarget: @MainActor () -> Void
     private let isSecureInputEnabled: @MainActor () -> Bool
-    private let frontmostBundleID: @MainActor () -> String?
+    private let isAccessibilityGranted: @MainActor () -> Bool
+    private let focusedAppBundleID: @MainActor () -> String?
 
     init(
         paster: PasteboardTextInserter = PasteboardTextInserter(),
@@ -30,9 +31,8 @@ final class SystemTextInserter: TextInserter {
         focusState: @escaping @MainActor () -> FocusState = { FocusedTextReader.focusState() },
         wakeTarget: @escaping @MainActor () -> Void = { TargetAppAccessibility.wakeFrontmostApp() },
         isSecureInputEnabled: @escaping @MainActor () -> Bool = { SecureInput.isEnabled },
-        frontmostBundleID: @escaping @MainActor () -> String? = {
-            NSWorkspace.shared.frontmostApplication?.bundleIdentifier
-        }
+        isAccessibilityGranted: @escaping @MainActor () -> Bool = { AccessibilityPermission.isGranted },
+        focusedAppBundleID: @escaping @MainActor () -> String? = { FocusedTextReader.focusedAppBundleID() }
     ) {
         self.paster = paster
         self.typer = typer
@@ -41,7 +41,8 @@ final class SystemTextInserter: TextInserter {
         self.focusState = focusState
         self.wakeTarget = wakeTarget
         self.isSecureInputEnabled = isSecureInputEnabled
-        self.frontmostBundleID = frontmostBundleID
+        self.isAccessibilityGranted = isAccessibilityGranted
+        self.focusedAppBundleID = focusedAppBundleID
     }
 
     func prepareTarget() {
@@ -67,8 +68,13 @@ final class SystemTextInserter: TextInserter {
             Log.insertion.info("Nothing focused, text left on the pasteboard")
             throw TextInserterError.noFocusedField
         }
-        if focus != .textInput, let app = frontmostBundleID(), Self.textFieldOnlyApps.contains(app) {
+        if focus != .textInput, let app = focusedAppBundleID(), Self.textFieldOnlyApps.contains(app) {
             ClipboardFallback.leave(text, on: pasteboard)
+            // Without Accessibility the focus is unknown: say what is really missing.
+            guard isAccessibilityGranted() else {
+                Log.insertion.info("Accessibility not granted, text left on the pasteboard")
+                throw TextInserterError.accessibilityNotGranted
+            }
             Log.insertion.info("No text field in \(app, privacy: .public), text left on the pasteboard")
             throw TextInserterError.noFocusedField
         }

@@ -1,3 +1,4 @@
+import AppKit
 import ApplicationServices
 
 /// Reads what is before the cursor in the focused text field of the frontmost app,
@@ -10,6 +11,24 @@ enum FocusedTextReader {
     private static let textRoles: Set<String> = [
         kAXTextFieldRole, kAXTextAreaRole, kAXComboBoxRole, "AXSearchField",
     ]
+
+    /// The bundle ID of the app that owns the focused element. That is not always the
+    /// frontmost app: a non-activating panel of another app can have keyboard focus.
+    /// Falls back to the frontmost app when no focused element can be read.
+    @MainActor
+    static func focusedAppBundleID() -> String? {
+        let systemWide = AXUIElementCreateSystemWide()
+        AXUIElementSetMessagingTimeout(systemWide, timeout)
+        var pid: pid_t = 0
+        if let focused = copyAttribute(kAXFocusedUIElementAttribute, of: systemWide),
+            CFGetTypeID(focused) == AXUIElementGetTypeID(),
+            AXUIElementGetPid(unsafeDowncast(focused, to: AXUIElement.self), &pid) == .success,
+            let app = NSRunningApplication(processIdentifier: pid)
+        {
+            return app.bundleIdentifier
+        }
+        return NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+    }
 
     @MainActor
     static func focusState() -> FocusState {
