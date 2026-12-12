@@ -31,6 +31,16 @@
         }
       }
     },
+    "All Dictations": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Diktate"
+          }
+        }
+      }
+    },
     "Allow Accessibility Access…": {
       "localizations": {
         "de": {
@@ -51,6 +61,16 @@
         }
       }
     },
+    "Any Time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamter Zeitraum"
+          }
+        }
+      }
+    },
     "Cancelled": {
       "localizations": {
         "de": {
@@ -61,12 +81,32 @@
         }
       }
     },
+    "Cleaned Up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereinigt"
+          }
+        }
+      }
+    },
     "Copy": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Kopieren"
+          }
+        }
+      }
+    },
+    "Date Range…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigener Zeitraum …"
           }
         }
       }
@@ -101,6 +141,26 @@
         }
       }
     },
+    "Every dictation is kept, on this Mac only. Turning this off stops keeping new ones; the kept ones stay until you clear them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Diktat wird behalten, nur auf diesem Mac. Ausschalten behält keine neuen mehr; die behaltenen bleiben, bis du sie löschst."
+          }
+        }
+      }
+    },
+    "From": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von"
+          }
+        }
+      }
+    },
     "Globe key (fn)": {
       "localizations": {
         "de": {
@@ -131,22 +191,32 @@
         }
       }
     },
-    "Kept on this Mac only, the last %lld. Turning this off stops keeping new ones; the kept ones stay until you clear them.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nur auf diesem Mac gespeichert, die letzten %lld. Ausschalten behält keine neuen mehr; die behaltenen bleiben, bis du sie löschst."
-          }
-        }
-      }
-    },
     "Keyboard Settings…": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Tastatur-Einstellungen …"
+          }
+        }
+      }
+    },
+    "Last 30 Days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte 30 Tage"
+          }
+        }
+      }
+    },
+    "Last 7 Days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte 7 Tage"
           }
         }
       }
@@ -191,6 +261,16 @@
         }
       }
     },
+    "No matching dictations.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine passenden Diktate."
+          }
+        }
+      }
+    },
     "No microphone was found.": {
       "localizations": {
         "de": {
@@ -217,6 +297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Einstellungen öffnen …"
+          }
+        }
+      }
+    },
+    "Period": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitraum"
           }
         }
       }
@@ -281,6 +371,16 @@
         }
       }
     },
+    "Search": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchen"
+          }
+        }
+      }
+    },
     "Secure input is on, so the text is on the clipboard instead.": {
       "localizations": {
         "de": {
@@ -311,6 +411,26 @@
         }
       }
     },
+    "Show": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeigen"
+          }
+        }
+      }
+    },
+    "Show More": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr anzeigen"
+          }
+        }
+      }
+    },
     "Something went wrong.": {
       "localizations": {
         "de": {
@@ -337,6 +457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sprachmodell"
+          }
+        }
+      }
+    },
+    "Spoken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesprochen"
           }
         }
       }
@@ -461,12 +591,42 @@
         }
       }
     },
+    "To": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute"
+          }
+        }
+      }
+    },
     "Transcribing…": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Wird transkribiert …"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
           }
         }
       }

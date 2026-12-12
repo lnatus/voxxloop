@@ -57,10 +57,18 @@ struct SettingsSnapshotTests {
                 let models = SpeechModelSettings(defaults: defaults, storageDirectory: URL.temporaryDirectory)
                 view = AnyView(SpeechModelSettingsTab(models: models, controller: controller))
             case .history:
-                let history = DictationHistory(defaults: defaults, file: nil)
+                let history = DictationHistory(defaults: defaults, log: nil)
                 history.isEnabled = true
-                history.record("Bitte schick mir die Unterlagen bis Freitag, dann schaue ich sie mir am Wochenende an.")
-                history.record("The build fails because the signing identity is missing on the CI runner.")
+                history.record(
+                    InsertedDictation(
+                        text: "Bitte schick mir die Unterlagen bis Freitag, dann schaue ich sie mir am Wochenende an.",
+                        transcript:
+                            "äh bitte schick mir die unterlagen bis freitag dann schau ich sie mir am wochenende an",
+                        modeID: "email", modeName: "Email"))
+                history.record(
+                    InsertedDictation(
+                        text: "The build fails because the signing identity is missing on the CI runner.",
+                        modeID: "terminal", modeName: "Terminal"))
                 view = AnyView(HistorySettingsTab(history: history))
             }
             try await render(view, appearance: appearance, to: directory, name: "settings-\(tab.rawValue)")

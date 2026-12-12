@@ -39,7 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         )
         super.init()
-        controller.onInserted = { [history] text in history.record(text) }
+        controller.onInserted = { [history] dictation in history.record(dictation) }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {

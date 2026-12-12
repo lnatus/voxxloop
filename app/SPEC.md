@@ -110,7 +110,7 @@ else is a small unit behind a protocol so it can be replaced and tested alone.
 | `ContextCapture` | Reads the selected text of the frontmost app and, if enabled, the clipboard, at the moment recording starts | Accessibility API (`kAXSelectedTextAttribute`) first, synthetic Cmd+C with pasteboard restore as fallback; never delays the start of recording |
 | `Polisher` | `func polish(_ text: String, mode: Mode, context: DictationContext?, vocabulary: [String]) async throws -> String` | Streaming; timeout falls back to the raw transcript (see section 5 for the instruction case) |
 | `TextInserter` | Puts text at the cursor of the frontmost app | Pasteboard + synthetic Cmd+V, restores the previous pasteboard content |
-| `ModeStore`, `VocabularyStore`, `DictationHistory`, `GeneralSettings`, `CleanupSettings` | Modes, vocabulary, history, language, cleanup | Modes, vocabulary and history as JSON files in Application Support/voxxloop; small switches in UserDefaults; API key in the Keychain |
+| `ModeStore`, `VocabularyStore`, `DictationHistory`, `GeneralSettings`, `CleanupSettings` | Modes, vocabulary, history, language, cleanup | Modes and vocabulary as JSON files, history as JSON Lines (appended), in Application Support/voxxloop; small switches in UserDefaults; API key in the Keychain |
 | `OverlayWindow` | Non-activating, click-through panel along the bottom edge of the screen with a glow that follows the voice level, and status | Must never take focus from the target app |
 
 The planned structure of the menu bar menu and the settings window is in `docs/UI.md`.
@@ -320,7 +320,7 @@ Known problem cases, all in the test matrix in `docs/TESTING.md`:
 - The API key is stored in the Keychain, never in the settings file or logs.
 - No analytics, no crash reporting service, no update pings beyond the update feed.
 - Logs contain states and timings, never transcript text, unless a debug toggle is on.
-- History of past dictations is off by default. If enabled, it is stored locally and can be cleared.
+- History of past dictations is off by default. If enabled, every dictation is kept locally, without a limit, and the history can be cleared. An entry holds the inserted text, the transcript when cleanup changed it, the mode and the time; never the captured context.
 - Personal style and example texts are stored with the modes on this Mac and sent to the Anthropic API with every cleanup in that mode.
 
 ## 8. Permissions

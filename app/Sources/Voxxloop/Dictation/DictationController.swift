@@ -41,8 +41,9 @@ final class DictationController {
     private(set) var context: CapturedContext?
     /// The text of the last dictation, for Insert Last Dictation. In memory only.
     private(set) var lastText: String?
-    /// Called with the text of every dictation that was inserted, for the history.
-    @ObservationIgnored var onInserted: (@MainActor (String) -> Void)?
+    /// Called with every dictation that was inserted or left on the clipboard, for the
+    /// history.
+    @ObservationIgnored var onInserted: (@MainActor (InsertedDictation) -> Void)?
 
     /// The microphone loudness while recording, for the overlay.
     var levelMeter: AudioLevelMeter { recorder.levelMeter }
@@ -238,6 +239,7 @@ final class DictationController {
         guard let result = await polishIfWanted(transcript, context: captured) else { return }
         guard current == session else { return }
         let text = result.text
+        let dictation = InsertedDictation(text: text, transcript: transcript, modeID: mode?.id, modeName: mode?.name)
 
         // A reply pasted now would overwrite the email it answers, which is still
         // selected. The user puts it where it belongs.
@@ -248,7 +250,7 @@ final class DictationController {
             state = .idle
             Log.dictation.info("State: idle (written text left on the clipboard, selection still active)")
             lastText = text
-            onInserted?(text)
+            onInserted?(dictation)
             return
         }
 
@@ -263,7 +265,7 @@ final class DictationController {
         state = .idle
         Log.dictation.info("State: idle")
         lastText = text
-        onInserted?(text)
+        onInserted?(dictation)
     }
 
     /// Inserts the last dictated text again at the cursor, the way the frontmost app's

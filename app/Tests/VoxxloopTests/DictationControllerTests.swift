@@ -439,13 +439,25 @@ struct DictationControllerTests {
 
     @Test func insertedTextIsReportedForTheHistory() async {
         let controller = await makeController()
-        var reported: [String] = []
+        var reported: [InsertedDictation] = []
         controller.onInserted = { reported.append($0) }
 
         await controller.start()
         await controller.stop()
 
-        #expect(reported == ["Hello world."])
+        #expect(reported == [InsertedDictation(text: "Hello world.", modeID: "default", modeName: Mode.standard.name)])
+    }
+
+    @Test func cleanedUpTextIsReportedWithWhatWasSaid() async {
+        let controller = await makeController(polisher: FakePolisher())
+        var reported: [InsertedDictation] = []
+        controller.onInserted = { reported.append($0) }
+
+        await controller.start()
+        await controller.stop()
+
+        #expect(reported.map(\.text) == ["Hello, world."])
+        #expect(reported.map(\.transcript) == ["Hello world."])
     }
 
     // MARK: Context
