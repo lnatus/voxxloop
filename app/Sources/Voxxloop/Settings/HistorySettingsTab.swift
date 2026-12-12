@@ -79,8 +79,9 @@ struct HistorySettingsTab: View {
             TextField("Search", text: $query, prompt: Text("Search"))
                 .textFieldStyle(.roundedBorder)
                 .labelsHidden()
+            // Wide enough for "Gesamter Zeitraum" and a range across two months.
             periodMenu
-                .frame(width: 150)
+                .frame(width: 210)
             Picker("Show", selection: $filter) {
                 ForEach(history.filters, id: \.self) { filter in
                     switch filter {
