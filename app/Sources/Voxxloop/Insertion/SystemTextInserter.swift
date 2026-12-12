@@ -11,7 +11,7 @@ final class SystemTextInserter: TextInserter {
     /// Apps that turn a paste outside a text field into something else: Finder makes a
     /// text file from pasted text on the desktop or in a folder. Here text goes only
     /// into a confirmed text field.
-    static let textFieldOnlyApps: Set<String> = ["com.apple.finder"]
+    nonisolated static let textFieldOnlyApps: Set<String> = ["com.apple.finder"]
 
     private let paster: PasteboardTextInserter
     private let typer: KeystrokeTextInserter

@@ -41,18 +41,34 @@ enum FocusedTextReader {
         case .success:
             break
         case .noValue:
+            Log.insertion.info("Nothing focused")
             return .nothing
         default:
+            Log.insertion.info("Focus unknown: AX error \(error.rawValue, privacy: .public)")
             return .unknown
         }
         guard let focused, CFGetTypeID(focused) == AXUIElementGetTypeID() else { return .nothing }
         let element = unsafeDowncast(focused, to: AXUIElement.self)
 
         let role = copyAttribute(kAXRoleAttribute, of: element) as? String ?? ""
-        if textRoles.contains(role) || copyAttribute(kAXSelectedTextRangeAttribute, of: element) != nil {
-            return .textInput
-        }
-        Log.insertion.info("Focused element is not a text field: \(role, privacy: .public)")
+        var pid: pid_t = 0
+        AXUIElementGetPid(element, &pid)
+        let app = NSRunningApplication(processIdentifier: pid)?.bundleIdentifier
+        let hasSelection = copyAttribute(kAXSelectedTextRangeAttribute, of: element) != nil
+        let state = state(role: role, hasSelectedTextRange: hasSelection, app: app)
+        let kind = state == .textInput ? "text field" : "no text field"
+        Log.insertion.info(
+            "Focused \(kind, privacy: .public): \(role, privacy: .public) in \(app ?? "unknown", privacy: .public)")
+        return state
+    }
+
+    /// Whether a focused element takes text. A text role always does. Any other element
+    /// with a text selection does too, as terminals and web editors report one, except in
+    /// the apps that only take text in real text fields: the Finder desktop reports a
+    /// selection, and a paste there makes a file.
+    static func state(role: String, hasSelectedTextRange: Bool, app: String?) -> FocusState {
+        if textRoles.contains(role) { return .textInput }
+        if hasSelectedTextRange, !SystemTextInserter.textFieldOnlyApps.contains(app ?? "") { return .textInput }
         return .otherElement
     }
 
