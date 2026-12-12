@@ -11,7 +11,7 @@ struct SettingsSnapshotTests {
     private nonisolated static let directory = ProcessInfo.processInfo.environment["SNAPSHOT_DIR"]
 
     private enum Tab: String, CaseIterable {
-        case general, modes, emailMode, agentMode, vocabulary, claude, speechModel, history
+        case window, general, modes, emailMode, agentMode, vocabulary, claude, speechModel, history
     }
 
     @Test(.enabled(if: directory != nil), arguments: [NSAppearance.Name.aqua, .darkAqua])
@@ -31,6 +31,18 @@ struct SettingsSnapshotTests {
         for tab in Tab.allCases {
             let view: AnyView
             switch tab {
+            case .window:
+                let history = DictationHistory(defaults: defaults, log: nil)
+                view = AnyView(
+                    SettingsView(
+                        hotkey: HotkeyMonitor(), controller: controller, general: GeneralSettings(defaults: defaults),
+                        loginItem: LoginItem(), microphone: MicrophoneSettings(defaults: defaults),
+                        speechModels: SpeechModelSettings(defaults: defaults, storageDirectory: URL.temporaryDirectory),
+                        sounds: DictationSounds(defaults: defaults), updater: AppUpdater(),
+                        modes: ModeStore(file: nil), vocabulary: VocabularyStore(file: nil),
+                        cleanup: CleanupSettings(defaults: defaults), apiKeys: FakeAPIKeyStore(),
+                        polisher: ClaudePolisher(keyStore: FakeAPIKeyStore(), settings: CleanupSettings()),
+                        context: ContextSettings(defaults: defaults), history: history))
             case .general:
                 view = AnyView(
                     GeneralSettingsTab(

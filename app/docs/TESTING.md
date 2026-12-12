@@ -102,10 +102,14 @@ line. That takes about five minutes of speech, so the unit tests cover it.
 | 6.13 | Any app | Hold Fn about half a second, release, speak, tap Fn | No "No speech was recognized"; recording goes on after the release and the text is inserted | |
 | 6.14 | Any app | Hold Fn for two seconds while speaking, release | Push-to-talk still works: released means inserted | |
 | 6.15 | Any app, sounds on | Tap Fn and start speaking right at the sound | The first words are in the text | |
-| 6.16 | Settings | Click through all tabs | The window keeps its size; long tabs scroll | |
+| 6.16 | Settings | Click through all pages | The window keeps its size; long pages scroll | |
 | 6.17 | Settings > Modes > Agents & IDEs | Look at the apps | VS Code and Cursor show a generic icon and "Not installed" when missing; no bundle IDs | |
 | 6.18 | Settings > History, Keep recent dictations on | Dictate twice, open the History tab | Both dictations listed, newest first, with date; copy button puts the text on the clipboard | |
 | 6.19 | Settings > History | Turn Keep recent dictations off, dictate, quit and reopen | The earlier dictations are still listed, the new one is not; Clear History empties the list | |
+| 6.20 | Settings > History, Keep recent dictations on, an API key set | Dictate once in a mode with cleanup (Email) and once in Terminal, open the History tab | The Email entry shows Spoken and Cleaned Up, the Terminal entry only the text; both show their mode | |
+| 6.21 | Settings > History with several entries | Type a word from a spoken text into Search, then pick Cleaned Up and a mode in the filter, then Today and a Date Range that excludes today | Only matching entries are listed; a search with no match says No matching dictations | |
+| 6.22 | History kept by 0.9.0 before this change (history.json) | Start the new version, open the History tab | The earlier entries are listed; Application Support/voxxloop has history.jsonl and no history.json | |
+| 6.23 | Settings window, light and dark | Open Settings, click through every page in the sidebar, then History > period menu > Date Range… | The sidebar shows the icon, version and model status, the selected page in blue; the window keeps its size; the date range opens in a popover and the search field and the list do not move | |
 
 ## 7. Speed
 

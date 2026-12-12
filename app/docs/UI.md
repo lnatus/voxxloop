@@ -8,7 +8,8 @@ only one settings pane exists, the window shows it without a tab bar.
 
 ## Design rules
 
-- Follow the macOS Human Interface Guidelines: a `Settings` scene with toolbar tabs, each tab a grouped `Form` (`.formStyle(.grouped)`), the same look as System Settings.
+- Follow the macOS Human Interface Guidelines: a `Settings` scene laid out like System Settings, a sidebar of pages on the left and each page a grouped `Form` (`.formStyle(.grouped)`) on the right.
+- The settings window carries the brand quietly: the title bar is transparent and the sidebar runs to the top edge, starting with the app icon, the name, the version and the speech model status. Pages have plain symbols; the selected page is filled in brand blue with white text, and all controls use brand blue as their accent.
 - Labels are short nouns ("Shortcut", "Language"). Explanations go into a section footer, one sentence, secondary color.
 - Every setting that sends data to the Anthropic API has its one-sentence privacy note directly below it (SPEC section 5 and 7).
 - SF Symbols inside the menu. The menu bar icon is the voxxloop loop in brand blue: dimmed while the model loads, a progress ring while it downloads, pulsing with the voice while recording and breathing while transcribing. State shows there and in the glow along the bottom edge of the screen while a dictation runs.
@@ -45,17 +46,17 @@ frontmost app, and lets the user override it for the next dictation.
 
 ## Settings window
 
-Every tab has the same fixed size (`SettingsPage`, 680 × 560 points), so the window does not
-change size when switching tabs; longer tabs scroll.
+Every page has the same fixed size (`SettingsPage`, 680 × 560 points) under its title, so the
+window does not change size when switching pages; longer pages scroll. The sidebar is 220 points wide.
 
-| Tab | Symbol | Sections and items | Milestone |
+| Page | Symbol | Sections and items | Milestone |
 |---|---|---|---|
-| General | `gearshape` | **Dictation:** shortcut recorder (M1), Globe key (fn) on/off in addition to the shortcut, with hints for Input Monitoring and the macOS 🌐 key setting (M2). Write-from-instruction shortcut, default ⌥⇧Space, and Insert Last Dictation, default ⌃⌥V (M7). Sound at start and stop on/off (M7). Tap and hold both work for either key, so there is no push-to-talk switch. **Speech:** language Automatic / Deutsch / English (M4), microphone (M6). **Startup:** open at login (M4) | M1 |
-| Modes | `rectangle.stack` | List of modes on the left, detail on the right: name, apps (picker of installed apps), insert by pasting or typing, cleanup on/off, instructions, context use reference / instruction, writing model (M7), websites (M7) | M4, M5 |
-| Vocabulary | `character.book.closed` | **Hints:** one term per line, with a note that short lists work best. **Replacements:** two-column table, spoken form → written form | M4 |
+| General | `gearshape.fill` | **Dictation:** shortcut recorder (M1), Globe key (fn) on/off in addition to the shortcut, with hints for Input Monitoring and the macOS 🌐 key setting (M2). Write-from-instruction shortcut, default ⌥⇧Space, and Insert Last Dictation, default ⌃⌥V (M7). Sound at start and stop on/off (M7). Tap and hold both work for either key, so there is no push-to-talk switch. **Speech:** language Automatic / Deutsch / English (M4), microphone (M6). **Startup:** open at login (M4) | M1 |
+| Modes | `rectangle.stack.fill` | List of modes on the left, detail on the right: name, apps (picker of installed apps), insert by pasting or typing, cleanup on/off, instructions, context use reference / instruction, writing model (M7), websites (M7) | M4, M5 |
+| Vocabulary | `character.book.closed.fill` | **Hints:** one term per line, with a note that short lists work best. **Replacements:** two-column table, spoken form → written form | M4 |
 | Claude | `text.badge.checkmark` | **Cleanup:** on/off with privacy note, API key (stored in the Keychain, shown masked, with a test button), model ID for cleanup and for writing (M7). **Context:** use selected text, always include the clipboard, each with its privacy note | M3, M5 |
 | Speech Model | `waveform` | Four Whisper models (large-v3 turbo, its compressed version, small, base) with download size and a one-line trade-off; Download / Use / Delete, which one is in use, storage location with Show in Finder | M6 |
-| History | `clock.arrow.circlepath` | Keep recent dictations on/off (off by default; off stops recording and keeps what is there), the kept dictations with date and a copy button, Clear History | M4 |
+| History | `clock.arrow.circlepath` | Keep recent dictations on/off (off by default; off stops recording and keeps what is there), the kept dictations with date, mode and a copy button (with cleanup: what was spoken and the cleaned-up text), a search field, a period menu (any time, today, last 7 or 30 days, or a date range picked in a popover) and a filter (all, cleaned up, per mode), both of fixed width so the search field never moves; 100 at a time with Show More; Clear History | M4 |
 
 Updates (automatic checks on/off) is in General, shown only in builds that can update (M8).
 
