@@ -8,6 +8,11 @@ final class SystemTextInserter: TextInserter {
     /// by hand with the test matrix in docs/TESTING.md.
     static let maxTypedLength = 2_000
 
+    /// Apps that turn a paste outside a text field into something else: Finder makes a
+    /// text file from pasted text on the desktop or in a folder. Here text goes only
+    /// into a confirmed text field.
+    static let textFieldOnlyApps: Set<String> = ["com.apple.finder"]
+
     private let paster: PasteboardTextInserter
     private let typer: KeystrokeTextInserter
     private let pasteboard: NSPasteboard
@@ -15,6 +20,7 @@ final class SystemTextInserter: TextInserter {
     private let focusState: @MainActor () -> FocusState
     private let wakeTarget: @MainActor () -> Void
     private let isSecureInputEnabled: @MainActor () -> Bool
+    private let frontmostBundleID: @MainActor () -> String?
 
     init(
         paster: PasteboardTextInserter = PasteboardTextInserter(),
@@ -23,7 +29,10 @@ final class SystemTextInserter: TextInserter {
         cursorContext: @escaping @MainActor () -> CursorContext = { FocusedTextReader.cursorContext() },
         focusState: @escaping @MainActor () -> FocusState = { FocusedTextReader.focusState() },
         wakeTarget: @escaping @MainActor () -> Void = { TargetAppAccessibility.wakeFrontmostApp() },
-        isSecureInputEnabled: @escaping @MainActor () -> Bool = { SecureInput.isEnabled }
+        isSecureInputEnabled: @escaping @MainActor () -> Bool = { SecureInput.isEnabled },
+        frontmostBundleID: @escaping @MainActor () -> String? = {
+            NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+        }
     ) {
         self.paster = paster
         self.typer = typer
@@ -32,6 +41,7 @@ final class SystemTextInserter: TextInserter {
         self.focusState = focusState
         self.wakeTarget = wakeTarget
         self.isSecureInputEnabled = isSecureInputEnabled
+        self.frontmostBundleID = frontmostBundleID
     }
 
     func prepareTarget() {
@@ -55,6 +65,11 @@ final class SystemTextInserter: TextInserter {
         guard focus != .nothing else {
             ClipboardFallback.leave(text, on: pasteboard)
             Log.insertion.info("Nothing focused, text left on the pasteboard")
+            throw TextInserterError.noFocusedField
+        }
+        if focus != .textInput, let app = frontmostBundleID(), Self.textFieldOnlyApps.contains(app) {
+            ClipboardFallback.leave(text, on: pasteboard)
+            Log.insertion.info("No text field in \(app, privacy: .public), text left on the pasteboard")
             throw TextInserterError.noFocusedField
         }
 

@@ -15,6 +15,7 @@ struct SystemTextInserterTests {
         context: CursorContext = .atStart,
         focus: FocusState = .textInput,
         secureInput: Bool = false,
+        frontmostApp: String? = nil,
         _ body: @MainActor (SystemTextInserter, Recorder, NSPasteboard) async throws -> Void
     ) async rethrows {
         let pasteboard = NSPasteboard.withUniqueName()
@@ -45,7 +46,8 @@ struct SystemTextInserterTests {
             cursorContext: { context },
             focusState: { focus },
             wakeTarget: {},
-            isSecureInputEnabled: { secureInput }
+            isSecureInputEnabled: { secureInput },
+            frontmostBundleID: { frontmostApp }
         )
         try await body(inserter, recorder, pasteboard)
     }
@@ -168,6 +170,25 @@ struct SystemTextInserterTests {
             #expect(recorder.pasted.isEmpty)
             #expect(recorder.typed.isEmpty)
             #expect(pasteboard.string(forType: .string) == "Hello")
+        }
+    }
+
+    @Test(arguments: [FocusState.otherElement, .unknown])
+    func finderOutsideATextFieldGetsNoPaste(_ focus: FocusState) async throws {
+        await withInserter(focus: focus, frontmostApp: "com.apple.finder") { inserter, recorder, pasteboard in
+            await #expect(throws: TextInserterError.noFocusedField) {
+                try await inserter.insert("Hello", method: .paste)
+            }
+            #expect(recorder.pasted.isEmpty)
+            #expect(recorder.typed.isEmpty)
+            #expect(pasteboard.string(forType: .string) == "Hello")
+        }
+    }
+
+    @Test func finderTextFieldsStillGetTheText() async throws {
+        try await withInserter(focus: .textInput, frontmostApp: "com.apple.finder") { inserter, recorder, _ in
+            try await inserter.insert("Hello", method: .paste)
+            #expect(recorder.pasted == ["Hello"])
         }
     }
 }

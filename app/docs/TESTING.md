@@ -39,13 +39,14 @@ Mark each row ✅ or ❌, and for ❌ write one line about what happened instead
 | # | Situation | Do | Expected | Result |
 |---|---|---|---|---|
 | 2.1 | Password field (e.g. a login page in Safari) | Click into it, dictate | Nothing typed into the field; the overlay says the text is on the clipboard | |
-| 2.2 | Nothing focused | Click on the desktop, dictate | Overlay says the text is on the clipboard; ⌘V in Notes gives it | |
+| 2.2 | Nothing focused | Click on the desktop, dictate | Overlay says the text is on the clipboard; no new file on the desktop; ⌘V in Notes gives it | |
 | 2.3 | Read-only text (Outlook reading pane) | Click into the mail text, dictate | Text stays on the clipboard (not restored to `CLIPBOARD-CHECK`) | |
 | 2.4 | Electron apps that read the clipboard late (Teams, WhatsApp) | Dictate 5 times quickly in a row | Every time the dictation is inserted, never `CLIPBOARD-CHECK` | |
 | 2.5 | Hold to talk | Hold Fn, speak, release | Inserted on release | |
 | 2.6 | ⌥Space | Tap ⌥Space, speak, tap ⌥Space | Inserted, no space character typed by the shortcut itself | |
 | 2.7 | Cancel | Start, speak, press Esc | Nothing inserted, overlay disappears | |
 | 2.8 | Fn after logging out and in | Log out and in (or restart), dictate with Fn without touching settings | Works on the first try | |
+| 2.9 | Finder window | Click a file in a Finder window, dictate; then start renaming a file (Return) and dictate | First: no new file in the folder, text on the clipboard. Second: text goes into the name | |
 
 App running as another user: no common app does this. Skip unless you have one.
 
@@ -103,6 +104,8 @@ line. That takes about five minutes of speech, so the unit tests cover it.
 | 6.15 | Any app, sounds on | Tap Fn and start speaking right at the sound | The first words are in the text | |
 | 6.16 | Settings | Click through all tabs | The window keeps its size; long tabs scroll | |
 | 6.17 | Settings > Modes > Agents & IDEs | Look at the apps | VS Code and Cursor show a generic icon and "Not installed" when missing; no bundle IDs | |
+| 6.18 | Settings > History, Keep recent dictations on | Dictate twice, open the History tab | Both dictations listed, newest first, with date; copy button puts the text on the clipboard | |
+| 6.19 | Settings > History | Turn Keep recent dictations off, dictate, quit and reopen | The earlier dictations are still listed, the new one is not; Clear History empties the list | |
 
 ## 7. Speed
 
