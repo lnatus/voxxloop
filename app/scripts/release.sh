@@ -140,7 +140,9 @@ esac
 
 step "Writing the Homebrew cask"
 sha=$(shasum -a 256 "$dmg" | cut -d ' ' -f 1)
-sed -e "s/@VERSION@/$version/" -e "s/@SHA256@/$sha/" packaging/homebrew/voxxloop.rb >"$out/voxxloop.rb"
+# The comment lines above `cask` describe the template, not the published cask.
+sed -e '1,/^cask /{/^#/d;}' -e "s/@VERSION@/$version/" -e "s/@SHA256@/$sha/" \
+    packaging/homebrew/voxxloop.rb >"$out/voxxloop.rb"
 
 cat <<DONE
 
