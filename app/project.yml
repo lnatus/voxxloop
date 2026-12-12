@@ -65,7 +65,7 @@ targets:
         SPARKLE_FEED_URL: https://github.com/baseloop-gmbh/voxxloop/releases/latest/download/appcast.xml
         # From Sparkle's generate_keys; the private key stays in the release Mac's
         # Keychain. Empty: the updater stays off and its menu item hidden.
-        SPARKLE_PUBLIC_KEY: ""
+        SPARKLE_PUBLIC_KEY: "HnCGtkzvRKAasaAgKOaE2vp+FsKXWC/HEcat3nBFrBk="
         INFOPLIST_KEY_CFBundleDisplayName: voxxloop
         INFOPLIST_KEY_LSUIElement: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
