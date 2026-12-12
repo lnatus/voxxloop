@@ -4,6 +4,8 @@ Thanks for helping. voxxloop is a small app maintained by a small team, and it s
 useful by staying small: dictate, optionally clean up, insert. Contributions that make
 that work better are very welcome. Contributions that make the app bigger usually are not.
 
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Where help is most welcome
 
 - **Bug reports**, especially text that lands in the wrong place, is lost, or is inserted
